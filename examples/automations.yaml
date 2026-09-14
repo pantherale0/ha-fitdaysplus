@@ -1,0 +1,80 @@
+# Replace my_scale with your scale's entity prefix.
+# Replace REPLACE_DEVICE_ID only if you use the event trigger's device_id.
+
+automation:
+  - id: fitdays_notify_on_confirm
+    alias: Fitdays+ notify on confirm
+    description: Notify when ✓ is pressed on the scale.
+    triggers:
+      - trigger: state
+        entity_id: event.my_scale_on_device_confirm
+    actions:
+      - action: persistent_notification.create
+        data:
+          title: Fitdays+
+          message: >-
+            Confirmed {{ state_attr('event.my_scale_on_device_confirm', 'grams') }}
+            {{ state_attr('event.my_scale_on_device_confirm', 'unit') }}
+          notification_id: fitdays_confirm
+
+  - id: fitdays_notify_stack_addition
+    alias: Fitdays+ notify stack addition
+    description: Announce each confirmed addition while stack weigh is on.
+    triggers:
+      - trigger: state
+        entity_id: sensor.my_scale_stacked_weight
+    conditions:
+      - condition: state
+        entity_id: switch.my_scale_stack_weigh
+        state: "on"
+      - condition: template
+        value_template: "{{ trigger.to_state.state not in ['unknown', 'unavailable'] }}"
+    actions:
+      - action: persistent_notification.create
+        data:
+          title: Fitdays+
+          message: >-
+            Addition {{ state_attr('sensor.my_scale_stacked_weight', 'additions') }}:
+            {{ state_attr('sensor.my_scale_stacked_weight', 'last_addition') }} g
+            (bowl {{ states('sensor.my_scale_stacked_weight') }} g)
+          notification_id: fitdays_stack_weigh
+
+  - id: fitdays_prefer_grams_on_connect
+    alias: Fitdays+ prefer grams on connect
+    description: Switch the display to grams whenever the scale comes back.
+    triggers:
+      - trigger: state
+        entity_id: select.my_scale_unit
+        from: unavailable
+    actions:
+      - action: select.select_option
+        target:
+          entity_id: select.my_scale_unit
+        data:
+          option: g
+
+  - id: fitdays_low_battery
+    alias: Fitdays+ low battery
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.my_scale_battery
+        below: 20
+    actions:
+      - action: persistent_notification.create
+        data:
+          title: Fitdays+
+          message: Scale battery is {{ states('sensor.my_scale_battery') }}%.
+          notification_id: fitdays_battery
+
+  - id: fitdays_confirm_event
+    alias: Fitdays+ confirm (event trigger)
+    description: Same as notify on confirm, using the bus event instead of the entity.
+    triggers:
+      - trigger: event
+        event_type: fitdays_plus_on_device_confirm
+    actions:
+      - action: persistent_notification.create
+        data:
+          title: Fitdays+
+          message: Confirmed {{ trigger.event.data.grams }} {{ trigger.event.data.unit }}
+          notification_id: fitdays_confirm

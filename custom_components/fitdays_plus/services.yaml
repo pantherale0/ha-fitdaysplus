@@ -1,0 +1,355 @@
+add_food:
+  fields:
+    device_id:
+      required: true
+      example: 1234567890abcdef1234567890abcdef
+      selector:
+        device:
+          integration: fitdays_plus
+    name:
+      required: true
+      example: Oats
+      selector:
+        text:
+    food_id:
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 2147483647
+          mode: box
+    food_index:
+      example: 0
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    weight:
+      default: 100
+      example: 100
+      selector:
+        number:
+          min: 1
+          max: 10000
+          unit_of_measurement: g
+          mode: box
+    nutrition:
+      collapsed: true
+      fields:
+        calorie:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              mode: box
+        protein:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        fat:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        carbohydrate:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        fiber:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        sugar:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        sodium:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: mg
+              mode: box
+        cholesterol:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: mg
+              mode: box
+        total_calorie:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              mode: box
+        total_protein:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_fat:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_carbohydrate:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_fiber:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_sugar:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_sodium:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: mg
+              mode: box
+        total_cholesterol:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: mg
+              mode: box
+
+update_food:
+  fields:
+    device_id:
+      required: true
+      example: 1234567890abcdef1234567890abcdef
+      selector:
+        device:
+          integration: fitdays_plus
+    food_id:
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 2147483647
+          mode: box
+    name:
+      example: Oats
+      selector:
+        text:
+    food_index:
+      example: 0
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    weight:
+      example: 100
+      selector:
+        number:
+          min: 1
+          max: 10000
+          unit_of_measurement: g
+          mode: box
+    nutrition:
+      collapsed: true
+      fields:
+        calorie:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              mode: box
+        protein:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        fat:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        carbohydrate:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        fiber:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        sugar:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        sodium:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: mg
+              mode: box
+        cholesterol:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: mg
+              mode: box
+        total_calorie:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              mode: box
+        total_protein:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_fat:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_carbohydrate:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_fiber:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_sugar:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: g
+              mode: box
+        total_sodium:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: mg
+              mode: box
+        total_cholesterol:
+          selector:
+            number:
+              min: 0
+              step: 0.1
+              unit_of_measurement: mg
+              mode: box
+
+delete_food:
+  fields:
+    device_id:
+      required: true
+      example: 1234567890abcdef1234567890abcdef
+      selector:
+        device:
+          integration: fitdays_plus
+    food_id:
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 2147483647
+          mode: box
+    name:
+      example: Oats
+      selector:
+        text:
+
+start_food_weigh:
+  fields:
+    device_id:
+      required: true
+      example: 1234567890abcdef1234567890abcdef
+      selector:
+        device:
+          integration: fitdays_plus
+    food_id:
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 2147483647
+          mode: box
+    name:
+      example: Oats
+      selector:
+        text:
+
+stop_food_weigh:
+  fields:
+    device_id:
+      required: true
+      example: 1234567890abcdef1234567890abcdef
+      selector:
+        device:
+          integration: fitdays_plus
+
+get_foods:
+  fields:
+    device_id:
+      required: true
+      example: 1234567890abcdef1234567890abcdef
+      selector:
+        device:
+          integration: fitdays_plus

@@ -1,0 +1,386 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "already_in_progress": "[%key:common::config_flow::abort::already_in_progress%]",
+      "no_devices_found": "[%key:common::config_flow::abort::no_devices_found%]",
+      "not_supported": "Device not supported"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "[%key:component::bluetooth::config::step::bluetooth_confirm::description%]"
+      },
+      "user": {
+        "data": {
+          "address": "[%key:common::config_flow::data::device%]"
+        },
+        "description": "[%key:component::bluetooth::config::step::user::description%]"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "confirm": {
+        "name": "Confirm"
+      },
+      "tare": {
+        "name": "Tare"
+      },
+      "stop_food_weigh": {
+        "name": "Stop food weigh"
+      }
+    },
+    "select": {
+      "food": {
+        "name": "Food"
+      },
+      "unit": {
+        "name": "Unit",
+        "state": {
+          "fl_oz_milk": "Fluid ounces (milk)",
+          "fl_oz_water": "Fluid ounces (water)",
+          "g": "Grams",
+          "lb": "Pounds",
+          "mg": "Milligrams",
+          "ml": "Milliliters",
+          "ml_milk": "Milliliters (milk)",
+          "oz": "Ounces"
+        }
+      }
+    },
+    "event": {
+      "on_device_confirm": {
+        "name": "Device confirm",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "on_device_confirm": "Confirmed"
+            }
+          },
+          "food_id": {
+            "name": "Food ID"
+          },
+          "grams": {
+            "name": "Weight"
+          },
+          "stable": {
+            "name": "Stable"
+          },
+          "tare": {
+            "name": "Tare"
+          },
+          "unit": {
+            "name": "Unit"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      },
+      "food_id": {
+        "name": "Food ID"
+      },
+      "stacked_weight": {
+        "name": "Stacked weight",
+        "state_attributes": {
+          "additions": {
+            "name": "Additions"
+          },
+          "last_addition": {
+            "name": "Last addition"
+          }
+        }
+      },
+      "weight": {
+        "name": "Weight"
+      }
+    },
+    "switch": {
+      "stack_weigh": {
+        "name": "Stack weigh"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "on_device_confirm": "Confirm pressed"
+    }
+  },
+  "exceptions": {
+    "action_failed": {
+      "message": "Could not perform {action} on the scale: {error}"
+    },
+    "device_not_connected": {
+      "message": "The scale is not connected. Step on it or wake it, then try again."
+    },
+    "food_exists": {
+      "message": "A custom food with id {food_id} already exists."
+    },
+    "food_not_found": {
+      "message": "No custom food found for id '{food_id}' or name '{name}'."
+    },
+    "invalid_device": {
+      "message": "The selected device is not a loaded Fitdays+ scale."
+    },
+    "no_bleak_scanner": {
+      "message": "No compatible Bluetooth scanner found."
+    }
+  },
+  "services": {
+    "add_food": {
+      "name": "Add custom food",
+      "description": "Store a custom food and its nutrition facts for this scale.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Fitdays+ scale to use.",
+          "example": "1234567890abcdef"
+        },
+        "carbohydrate": {
+          "name": "Carbohydrate",
+          "description": "Carbohydrate per reference weight, in grams."
+        },
+        "calorie": {
+          "name": "Calories",
+          "description": "Energy per reference weight."
+        },
+        "cholesterol": {
+          "name": "Cholesterol",
+          "description": "Cholesterol per reference weight, in milligrams."
+        },
+        "fat": {
+          "name": "Fat",
+          "description": "Fat per reference weight, in grams."
+        },
+        "fiber": {
+          "name": "Fiber",
+          "description": "Fiber per reference weight, in grams."
+        },
+        "food_id": {
+          "name": "Food ID",
+          "description": "Optional. Assigned automatically when omitted, starting at 1."
+        },
+        "food_index": {
+          "name": "Food index",
+          "description": "Optional on-scale slot. Assigned automatically when omitted."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Display name for the custom food."
+        },
+        "protein": {
+          "name": "Protein",
+          "description": "Protein per reference weight, in grams."
+        },
+        "sodium": {
+          "name": "Sodium",
+          "description": "Sodium per reference weight, in milligrams."
+        },
+        "sugar": {
+          "name": "Sugar",
+          "description": "Sugar per reference weight, in grams."
+        },
+        "total_calorie": {
+          "name": "Total calories",
+          "description": "Total energy value stored on the scale."
+        },
+        "total_carbohydrate": {
+          "name": "Total carbohydrate",
+          "description": "Total carbohydrate stored on the scale."
+        },
+        "total_cholesterol": {
+          "name": "Total cholesterol",
+          "description": "Total cholesterol stored on the scale."
+        },
+        "total_fat": {
+          "name": "Total fat",
+          "description": "Total fat stored on the scale."
+        },
+        "total_fiber": {
+          "name": "Total fiber",
+          "description": "Total fiber stored on the scale."
+        },
+        "total_protein": {
+          "name": "Total protein",
+          "description": "Total protein stored on the scale."
+        },
+        "total_sodium": {
+          "name": "Total sodium",
+          "description": "Total sodium stored on the scale."
+        },
+        "total_sugar": {
+          "name": "Total sugar",
+          "description": "Total sugar stored on the scale."
+        },
+        "weight": {
+          "name": "Reference weight",
+          "description": "Weight the nutrition facts apply to, in grams. Defaults to 100."
+        }
+      },
+      "sections": {
+        "nutrition": {
+          "name": "Nutrition facts"
+        }
+      }
+    },
+    "delete_food": {
+      "name": "Delete custom food",
+      "description": "Remove a stored custom food. Also deletes it from the scale when connected.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Fitdays+ scale to use.",
+          "example": "1234567890abcdef"
+        },
+        "food_id": {
+          "name": "Food ID",
+          "description": "Catalog id of the food to delete."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the food to delete, used when food ID is omitted."
+        }
+      }
+    },
+    "get_foods": {
+      "name": "Get custom foods",
+      "description": "Return the custom foods stored for this scale.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Fitdays+ scale to use.",
+          "example": "1234567890abcdef"
+        }
+      }
+    },
+    "start_food_weigh": {
+      "name": "Start food weigh",
+      "description": "Arm the scale with a stored food. Re-arms after ✓ and clears when the plate is empty.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Fitdays+ scale to use.",
+          "example": "1234567890abcdef"
+        },
+        "food_id": {
+          "name": "Food ID",
+          "description": "Catalog id of the food to weigh."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the food to weigh, used when food ID is omitted."
+        }
+      }
+    },
+    "stop_food_weigh": {
+      "name": "Stop food weigh",
+      "description": "Leave food-weigh mode and clear the armed food on the scale.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Fitdays+ scale to use.",
+          "example": "1234567890abcdef"
+        }
+      }
+    },
+    "update_food": {
+      "name": "Update custom food",
+      "description": "Edit a stored custom food. Identify it by food ID or name.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Fitdays+ scale to use.",
+          "example": "1234567890abcdef"
+        },
+        "carbohydrate": {
+          "name": "Carbohydrate",
+          "description": "Carbohydrate per reference weight, in grams."
+        },
+        "calorie": {
+          "name": "Calories",
+          "description": "Energy per reference weight."
+        },
+        "cholesterol": {
+          "name": "Cholesterol",
+          "description": "Cholesterol per reference weight, in milligrams."
+        },
+        "fat": {
+          "name": "Fat",
+          "description": "Fat per reference weight, in grams."
+        },
+        "fiber": {
+          "name": "Fiber",
+          "description": "Fiber per reference weight, in grams."
+        },
+        "food_id": {
+          "name": "Food ID",
+          "description": "Catalog id of the food to edit."
+        },
+        "food_index": {
+          "name": "Food index",
+          "description": "On-scale slot for this food."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New display name, or the name used to find the food when food ID is omitted."
+        },
+        "protein": {
+          "name": "Protein",
+          "description": "Protein per reference weight, in grams."
+        },
+        "sodium": {
+          "name": "Sodium",
+          "description": "Sodium per reference weight, in milligrams."
+        },
+        "sugar": {
+          "name": "Sugar",
+          "description": "Sugar per reference weight, in grams."
+        },
+        "total_calorie": {
+          "name": "Total calories",
+          "description": "Total energy value stored on the scale."
+        },
+        "total_carbohydrate": {
+          "name": "Total carbohydrate",
+          "description": "Total carbohydrate stored on the scale."
+        },
+        "total_cholesterol": {
+          "name": "Total cholesterol",
+          "description": "Total cholesterol stored on the scale."
+        },
+        "total_fat": {
+          "name": "Total fat",
+          "description": "Total fat stored on the scale."
+        },
+        "total_fiber": {
+          "name": "Total fiber",
+          "description": "Total fiber stored on the scale."
+        },
+        "total_protein": {
+          "name": "Total protein",
+          "description": "Total protein stored on the scale."
+        },
+        "total_sodium": {
+          "name": "Total sodium",
+          "description": "Total sodium stored on the scale."
+        },
+        "total_sugar": {
+          "name": "Total sugar",
+          "description": "Total sugar stored on the scale."
+        },
+        "weight": {
+          "name": "Reference weight",
+          "description": "Weight the nutrition facts apply to, in grams."
+        }
+      },
+      "sections": {
+        "nutrition": {
+          "name": "Nutrition facts"
+        }
+      }
+    }
+  }
+}

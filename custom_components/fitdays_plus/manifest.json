@@ -1,0 +1,28 @@
+{
+  "domain": "fitdays_plus",
+  "name": "Fitdays+",
+  "bluetooth": [
+    {
+      "connectable": true,
+      "local_name": "MY_SCALE"
+    },
+    {
+      "connectable": true,
+      "service_uuid": "0000ffb0-0000-1000-8000-00805f9b34fb"
+    }
+  ],
+  "codeowners": [
+    "@pantherale0"
+  ],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/pantherale0/ha-fitdaysplus",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/pantherale0/ha-fitdaysplus/issues",
+  "loggers": [
+    "pyfitdaysplus"
+  ],
+  "requirements": ["pyfitdaysplus==0.0.0"],
+  "version": "0.1.0"
+}

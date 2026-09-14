@@ -1,0 +1,55 @@
+{
+  "entity": {
+    "event": {
+      "on_device_confirm": {
+        "default": "mdi:check-circle-outline"
+      }
+    },
+    "select": {
+      "food": {
+        "default": "mdi:food-apple-outline"
+      }
+    },
+    "sensor": {
+      "stacked_weight": {
+        "default": "mdi:layers"
+      }
+    },
+    "switch": {
+      "stack_weigh": {
+        "default": "mdi:layers-plus"
+      }
+    },
+    "button": {
+      "stop_food_weigh": {
+        "default": "mdi:scale-off"
+      }
+    }
+  },
+  "services": {
+    "add_food": {
+      "service": "mdi:food-apple-outline",
+      "sections": {
+        "nutrition": "mdi:nutrition"
+      }
+    },
+    "delete_food": {
+      "service": "mdi:food-off-outline"
+    },
+    "get_foods": {
+      "service": "mdi:food-variant"
+    },
+    "start_food_weigh": {
+      "service": "mdi:scale"
+    },
+    "stop_food_weigh": {
+      "service": "mdi:scale-off"
+    },
+    "update_food": {
+      "service": "mdi:food-apple",
+      "sections": {
+        "nutrition": "mdi:nutrition"
+      }
+    }
+  }
+}

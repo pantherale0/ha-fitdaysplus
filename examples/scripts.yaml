@@ -1,0 +1,130 @@
+# Replace my_scale with your scale's entity prefix.
+# Stack weigh counts the front-panel ✓ only (event.my_scale_on_device_confirm).
+
+script:
+  fitdays_stack_weigh_recipe:
+    alias: Fitdays+ stack weigh recipe
+    description: >-
+      Tare an empty bowl, then prompt for each ingredient. Press ✓ on the
+      scale when the amount is right; Home Assistant tares and continues.
+    mode: single
+    sequence:
+      - if:
+          - condition: state
+            entity_id: switch.my_scale_stack_weigh
+            state: unavailable
+        then:
+          - stop: The scale is not connected
+            error: true
+      - action: button.press
+        target:
+          entity_id: button.my_scale_tare
+      - delay:
+          seconds: 1
+      - action: switch.turn_on
+        target:
+          entity_id: switch.my_scale_stack_weigh
+      - repeat:
+          for_each:
+            - Flour
+            - Sugar
+            - Butter
+            - Milk
+          sequence:
+            - action: persistent_notification.create
+              data:
+                title: Fitdays+
+                message: Add {{ repeat.item }}, then press ✓ on the scale.
+                notification_id: fitdays_stack_weigh
+            - wait_for_trigger:
+                - trigger: state
+                  entity_id: event.my_scale_on_device_confirm
+              timeout:
+                minutes: 10
+              continue_on_timeout: false
+            - action: persistent_notification.create
+              data:
+                title: Fitdays+
+                message: >-
+                  {{ repeat.item }}:
+                  {{ state_attr('sensor.my_scale_stacked_weight', 'last_addition') }} g
+                  (bowl {{ states('sensor.my_scale_stacked_weight') }} g)
+                notification_id: fitdays_stack_weigh
+            - action: button.press
+              target:
+                entity_id: button.my_scale_tare
+            - delay:
+                milliseconds: 500
+      - action: persistent_notification.create
+        data:
+          title: Fitdays+
+          message: Recipe total {{ states('sensor.my_scale_stacked_weight') }} g
+          notification_id: fitdays_stack_weigh
+      - action: switch.turn_off
+        target:
+          entity_id: switch.my_scale_stack_weigh
+
+  fitdays_wait_for_target_weight:
+    alias: Fitdays+ wait for target weight
+    description: Wait until the live plate reading reaches the target grams.
+    mode: restart
+    fields:
+      grams:
+        name: Target weight
+        required: true
+        example: 100
+        selector:
+          number:
+            min: 1
+            max: 5000
+            unit_of_measurement: g
+            mode: box
+    sequence:
+      - wait_template: "{{ states('sensor.my_scale_weight') | float(0) >= grams }}"
+        timeout:
+          minutes: 5
+        continue_on_timeout: false
+      - action: persistent_notification.create
+        data:
+          title: Fitdays+
+          message: "{{ states('sensor.my_scale_weight') }} g (target {{ grams }} g)"
+          notification_id: fitdays_target_weight
+
+  fitdays_start_food_weigh:
+    alias: Fitdays+ start food weigh
+    description: Arm a stored custom food. The select option is the food name.
+    mode: single
+    fields:
+      food:
+        name: Food
+        required: true
+        example: Oats
+        selector:
+          text:
+    sequence:
+      - action: select.select_option
+        target:
+          entity_id: select.my_scale_food
+        data:
+          option: "{{ food }}"
+
+  fitdays_add_sample_food:
+    alias: Fitdays+ add sample oats
+    description: Store a custom food on this scale. Replace REPLACE_DEVICE_ID.
+    mode: single
+    sequence:
+      - action: fitdays_plus.add_food
+        data:
+          device_id: REPLACE_DEVICE_ID
+          name: Oats
+          weight: 100
+          calorie: 389
+          protein: 16.9
+          fat: 6.9
+          carbohydrate: 66.3
+          fiber: 10.6
+          sugar: 0
+          total_calorie: 389
+          total_fat: 6.9
+          total_carbohydrate: 66.3
+          total_fiber: 10.6
