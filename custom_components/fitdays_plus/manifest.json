@@ -23,6 +23,6 @@
   "loggers": [
     "pyfitdaysplus"
   ],
-  "requirements": ["pyfitdaysplus==0.0.0"],
+  "requirements": ["pyfitdaysplus==1.0.0"],
   "version": "0.1.0"
 }

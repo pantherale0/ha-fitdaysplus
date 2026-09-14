@@ -1,4 +1,4 @@
 -r requirements_lint.txt
 colorlog==6.10.1
 homeassistant==2026.6.4
-pyfitdaysplus==0.0.1a1
+pyfitdaysplus==1.0.0
