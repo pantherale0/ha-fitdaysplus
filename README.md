@@ -1,45 +1,47 @@
 # Fitdays+
 
-Home Assistant custom integration for the ICOMON / Fitdays+ kitchen scale
-(BLE name `MY_SCALE`).
+Fitdays+ is a Home Assistant integration for compatible Fitdays Bluetooth kitchen scales. It reads the scale locally over Bluetooth; no Fitdays cloud account is used.
 
-Copy-paste automations and scripts (stack weigh, confirm, food weigh, battery)
-are in [`examples/`](examples/).
+The integration discovers scales advertising the Bluetooth name `MY_SCALE` or service UUID `0000ffb0-0000-1000-8000-00805f9b34fb`.
 
-## What?
+## Features
 
-This repository contains multiple files, here is a overview:
+- Live weight and battery sensors
+- Tare and confirm controls
+- Stack weighing, including an event for the scale's physical confirm button
+- Food selection and food-weighing controls
+- Services for managing the scale's custom food catalog
 
-File | Purpose | Documentation
--- | -- | --
-`.devcontainer.json` | Used for development/testing with Visual Studio Code. | [Documentation](https://code.visualstudio.com/docs/remote/containers)
-`.github/renovate.json` | Dependency update configuration for Renovate (enabled by default). | [Documentation](https://docs.renovatebot.com/configuration-options/)
-`.github/_dependabot.yml` | Dependency update configuration for Dependabot (disabled, see "Dependency updates" below). | [Documentation](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file)
-`.github/ISSUE_TEMPLATE/*.yml` | Templates for the issue tracker | [Documentation](https://help.github.com/en/github/building-a-strong-community/configuring-issue-templates-for-your-repository)
-`custom_components/fitdays_plus/*` | Fitdays+ integration files. | [Documentation](https://developers.home-assistant.io/docs/creating_component_index)
-`CONTRIBUTING.md` | Guidelines on how to contribute. | [Documentation](https://help.github.com/en/github/building-a-strong-community/setting-guidelines-for-repository-contributors)
-`LICENSE` | The license file for the project. | [Documentation](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/licensing-a-repository)
-`README.md` | The file you are reading now, should contain info about the integration, installation and configuration instructions. | [Documentation](https://help.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax)
-`requirements_dev.txt` | Python packages used for development/testing this integration (also installs lint tooling via `requirements_lint.txt`). | [Documentation](https://pip.pypa.io/en/stable/user_guide/#requirements-files)
-`requirements_lint.txt` | Python packages used to lint this integration (installed by the Lint CI job). | [Documentation](https://pip.pypa.io/en/stable/user_guide/#requirements-files)
-`requirements_common.txt` | Python packages common to CI and local dev, installed first so any pip upgrade completes before other dependencies (e.g. a modern pip). | [Documentation](https://pip.pypa.io/en/stable/user_guide/#requirements-files)
+See [`examples/`](examples/) for automation and service examples.
 
-## Dependency updates
+## Installation
 
-This repository uses Renovate for dependency updates:
+This repository is not yet in the default Marketplace/HACS catalog. Until it is, add it as a custom repository.
 
-- **Renovate** (`.github/renovate.json`)
+### Home Assistant 2026.11 and newer
 
-## Development
+1. Open **Settings → Marketplace** and select **Add from link**.
+2. Add `pantherale0/ha-fitdaysplus` and select **Integration** if asked for a type.
+3. Open the repository in Marketplace and install it. Connect a GitHub account if Home Assistant prompts you to do so.
 
-1. Run `./scripts/setup` to install development dependencies.
-1. Run `./scripts/develop` to start Home Assistant with the integration loaded.
+### Home Assistant 2026.6.4 through 2026.10
 
-## Next steps
+1. In HACS, open **Integrations → Custom repositories**.
+2. Add `https://github.com/pantherale0/ha-fitdaysplus` with category **Integration**.
+3. Find Fitdays+ in HACS and download it.
 
-These are some next steps you may want to look into:
-- Add tests to your integration, [`pytest-homeassistant-custom-component`](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component) can help you get started.
-- Add brand images (logo/icon).
-- Create your first release.
-- Share your integration on the [Home Assistant Forum](https://community.home-assistant.io/).
-- Submit your integration to [HACS](https://hacs.xyz/docs/publish/start).
+Restart Home Assistant if prompted. The minimum supported Home Assistant version is 2026.6.4.
+
+## Setup
+
+Make sure Home Assistant's Bluetooth adapter or a Bluetooth proxy is in range of the scale. Wake the scale so it advertises, then go to **Settings → Devices & services → Add integration** and select **Fitdays+** if it has not already been discovered. Confirm the discovered scale to finish setup.
+
+## Examples and services
+
+The [`examples/`](examples/) directory includes automations and service examples. Services such as `fitdays_plus.add_food`, `fitdays_plus.start_food_weigh`, and `fitdays_plus.stop_food_weigh` use the scale's Home Assistant device ID. In the UI, select the device; in YAML, replace `REPLACE_DEVICE_ID` with its ID.
+
+Stack weighing counts the physical confirm button on the scale; pressing the Home Assistant Confirm button does not add a stack entry.
+
+## Brand artwork
+
+The integration icon is the Fitdays app icon by GUANGDONG ICOMON TECHNOLOGY CO., LTD, sourced from the [Fitdays App Store listing](https://apps.apple.com/cn/app/fitdays/id1614587585). The artwork is trademarked by its owner and is not covered by this repository's MIT license.

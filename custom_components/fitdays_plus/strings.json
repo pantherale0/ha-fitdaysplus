@@ -120,7 +120,7 @@
       "message": "A custom food with id {food_id} already exists."
     },
     "food_not_found": {
-      "message": "No custom food found for id '{food_id}' or name '{name}'."
+      "message": "No custom food found for id {food_id} or name {name}."
     },
     "invalid_device": {
       "message": "The selected device is not a loaded Fitdays+ scale."
